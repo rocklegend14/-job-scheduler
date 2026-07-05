@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2c3444 transparent;
+}
+
+body {
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Signature element: a heartbeat pulse used wherever the system reports
+   "this is alive right now" — worker rows, the connection indicator.
+   One deliberate animated moment; everything else in the UI is still. */
+@keyframes pulse-travel {
+  0% { stroke-dashoffset: 240; }
+  100% { stroke-dashoffset: 0; }
+}
+.heartbeat-line {
+  stroke-dasharray: 6 4;
+  animation: pulse-travel 3.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heartbeat-line { animation: none; }
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #ffb454;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .input {
+    @apply rounded border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-ash-100 placeholder-ash-700 outline-none transition-colors focus:border-signal-amber;
+  }
+  .btn-primary {
+    @apply rounded bg-signal-amber px-3 py-2 text-sm font-semibold text-ink-950 transition-opacity hover:opacity-90 disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply rounded border border-ink-600 px-3 py-2 text-sm font-medium text-ash-300 transition-colors hover:bg-ink-700;
+  }
+  .panel {
+    @apply rounded-lg border border-ink-600 bg-ink-800 shadow-panel;
+  }
+}
